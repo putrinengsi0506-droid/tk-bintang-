@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TK Ceria — Belajar, Bermain, dan Tumbuh Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#AEE1F9;
+    --sky-deep:#7FCBEF;
+    --leaf:#A8D5A2;
+    --leaf-deep:#7EBE77;
+    --sun:#FFE08A;
+    --sun-deep:#FFCB4D;
+    --coral:#FF9B85;
+    --coral-deep:#FF7A5C;
+    --cream:#FFFBF2;
+    --ink:#4A4458;
+    --ink-soft:#786F8C;
+    --brown:#9A7A56;
+    --white:#FFFFFF;
+    --radius-lg: 32px;
+    --radius-md: 20px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Quicksand', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Baloo 2', cursive;
+    margin:0;
+    line-height:1.15;
+  }
+  p{line-height:1.7; color:var(--ink-soft); margin:0;}
+  a{text-decoration:none; color:inherit;}
+  ul{margin:0; padding:0; list-style:none;}
+  img,svg{display:block; max-width:100%;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  :focus-visible{
+    outline:3px solid var(--coral-deep);
+    outline-offset:3px;
+    border-radius:8px;
+  }
+
+  /* ---------- NAV ---------- */
+  .navbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,251,242,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:3px dashed var(--sun-deep);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 24px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:1.5rem;
+    font-weight:800;
+    color:var(--coral-deep);
+  }
+  .logo .dot{color:var(--leaf-deep);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-weight:700;
+    font-size:1rem;
+  }
+  .nav-links a{
+    padding:8px 4px;
+    border-bottom:3px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+  .nav-links a:hover{border-color:var(--sun-deep); color:var(--coral-deep);}
+  .nav-cta{
+    background:var(--coral);
+    color:var(--white);
+    padding:10px 22px;
+    border-radius:999px;
+    font-weight:700;
+    box-shadow:0 4px 0 var(--coral-deep);
+    transition:transform .15s, box-shadow .15s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 6px 0 var(--coral-deep);}
+  .menu-btn{
+    display:none;
+    background:none;
+    font-size:1.8rem;
+    color:var(--coral-deep);
+    padding:4px 8px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg, var(--sky) 0%, #D6F0FB 65%, var(--cream) 100%);
+    padding:64px 0 120px;
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:40px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--white);
+    padding:8px 16px;
+    border-radius:999px;
+    font-weight:700;
+    color:var(--coral-deep);
+    font-size:.95rem;
+    box-shadow:0 3px 0 rgba(0,0,0,0.05);
+  }
+  .hero h1{
+    font-size:3.2rem;
+    color:var(--ink);
+    margin:20px 0 18px;
+  }
+  .hero h1 span{color:var(--coral-deep);}
+  .hero h1 .green{color:var(--leaf-deep);}
+  .hero h1 .blue{color:var(--sky-deep);}
+  .hero p.lead{
+    font-size:1.15rem;
+    max-width:480px;
+    margin-bottom:30px;
+  }
+  .hero-buttons{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--sun-deep);
+    color:var(--ink);
+    padding:16px 30px;
+    border-radius:999px;
+    font-weight:800;
+    font-size:1.05rem;
+    box-shadow:0 5px 0 #E0A928;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 8px 0 #E0A928;}
+  .btn-secondary{
+    background:var(--white);
+    color:var(--ink);
+    padding:16px 30px;
+    border-radius:999px;
+    font-weight:800;
+    font-size:1.05rem;
+    border:2px solid var(--sky-deep);
+    transition:transform .15s;
+  }
+  .btn-secondary:hover{transform:translateY(-3px); background:var(--sky); }
+
+  .hero-art{position:relative; height:420px;}
+  .hero-art svg{position:absolute;}
+
+  .cloud{animation:float 6s ease-in-out infinite;}
+  .cloud2{animation:float 7s ease-in-out infinite; animation-delay:.5s;}
+  .cloud3{animation:float 5.5s ease-in-out infinite; animation-delay:1s;}
+  @keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+  }
+  .sun-spin{animation:spin 30s linear infinite; transform-origin:center;}
+  @keyframes spin{ to{transform:rotate(360deg);} }
+  .kid-bounce{animation:bounce 2.4s ease-in-out infinite;}
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cloud,.cloud2,.cloud3,.sun-spin,.kid-bounce{animation:none !important;}
+  }
+
+  /* wave divider */
+  .wave{display:block; width:100%; line-height:0; margin-top:-4px;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:90px 0;}
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 52px;
+  }
+  .section-head .tag{
+    display:inline-block;
+    background:var(--leaf);
+    color:#2E5A2A;
+    font-weight:700;
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:14px;
+    font-size:.9rem;
+  }
+  .section-head h2{
+    font-size:2.3rem;
+    color:var(--ink);
+    margin-bottom:14px;
+  }
+
+  /* ---------- VISI MISI ---------- */
+  .visi-misi{background:var(--white);}
+  .vm-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+  }
+  .vm-card{
+    background:var(--cream);
+    border-radius:var(--radius-lg);
+    padding:36px;
+    border:3px solid transparent;
+    position:relative;
+  }
+  .vm-card.visi{border-color:var(--sky-deep);}
+  .vm-card.misi{border-color:var(--leaf-deep);}
+  .vm-icon{
+    width:56px; height:56px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem;
+    margin-bottom:18px;
+  }
+  .vm-card.visi .vm-icon{background:var(--sky);}
+  .vm-card.misi .vm-icon{background:var(--leaf);}
+  .vm-card h3{font-size:1.5rem; margin-bottom:14px;}
+  .vm-card ol{padding-left:20px; list-style:decimal;}
+  .vm-card ol li{margin-bottom:10px; color:var(--ink-soft); line-height:1.6;}
+
+  /* ---------- PROGRAM ---------- */
+  .program{background:linear-gradient(180deg,var(--cream), #FDF3E4);}
+  .program-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+  }
+  .program-card{
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:0 10px 0 rgba(0,0,0,0.04);
+    transition:transform .2s;
+  }
+  .program-card:hover{transform:translateY(-6px);}
+  .program-top{
+    padding:30px 30px 20px;
+    color:var(--white);
+  }
+  .program-card.a .program-top{background:linear-gradient(135deg,var(--sky-deep),var(--sky));}
+  .program-card.b .program-top{background:linear-gradient(135deg,var(--coral-deep),var(--coral));}
+  .program-top .age{
+    display:inline-block;
+    background:rgba(255,255,255,.3);
+    padding:4px 14px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:.85rem;
+    margin-bottom:10px;
+  }
+  .program-top h3{font-size:1.7rem;}
+  .program-body{padding:26px 30px 32px;}
+  .program-body ul li{
+    position:relative;
+    padding-left:28px;
+    margin-bottom:12px;
+    color:var(--ink-soft);
+  }
+  .program-body ul li::before{
+    content:"✿";
+    position:absolute; left:0; top:0;
+    color:var(--sun-deep);
+  }
+  .program-card.b .program-body ul li::before{color:var(--coral-deep);}
+
+  /* ---------- GURU ---------- */
+  .guru{background:var(--white);}
+  .guru-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:26px;
+  }
+  .guru-card{
+    text-align:center;
+    background:var(--cream);
+    border-radius:var(--radius-md);
+    padding:28px 18px;
+    transition:transform .2s;
+  }
+  .guru-card:hover{transform:translateY(-6px);}
+  .avatar{
+    width:96px; height:96px;
+    border-radius:50%;
+    margin:0 auto 16px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .guru-card h4{font-size:1.15rem; margin-bottom:4px;}
+  .guru-role{color:var(--coral-deep); font-weight:700; font-size:.9rem; margin-bottom:10px; display:block;}
+  .guru-card p{font-size:.9rem;}
+
+  /* ---------- FORM ---------- */
+  .daftar{
+    background:linear-gradient(180deg,#FDF3E4, var(--sky) 140%);
+    position:relative;
+  }
+  .form-wrap{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:0;
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(74,68,88,0.15);
+  }
+  .form-side{
+    background:linear-gradient(160deg,var(--leaf-deep),var(--leaf));
+    padding:48px 40px;
+    color:var(--white);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .form-side h3{font-size:1.8rem; margin-bottom:16px; color:var(--white);}
+  .form-side p{color:rgba(255,255,255,.9); margin-bottom:26px;}
+  .form-side .info-item{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:18px;
+    font-weight:600;
+  }
+  .form-side .info-item .ic{font-size:1.3rem;}
+  .form-main{padding:48px 40px;}
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-weight:700; font-size:.92rem;}
+  .field input, .field select{
+    padding:13px 16px;
+    border-radius:14px;
+    border:2px solid #E8E1D0;
+    font-family:'Quicksand',sans-serif;
+    font-size:1rem;
+    background:var(--cream);
+    transition:border-color .2s;
+  }
+  .field input:focus, .field select:focus{
+    border-color:var(--leaf-deep);
+    outline:none;
+  }
+  .submit-btn{
+    width:100%;
+    background:var(--coral);
+    color:var(--white);
+    padding:16px;
+    border-radius:999px;
+    font-weight:800;
+    font-size:1.05rem;
+    box-shadow:0 5px 0 var(--coral-deep);
+    margin-top:8px;
+    transition:transform .15s;
+  }
+  .submit-btn:hover{transform:translateY(-2px);}
+  .form-note{
+    text-align:center;
+    font-size:.85rem;
+    margin-top:14px;
+    color:var(--ink-soft);
+  }
+  #formSuccess{
+    display:none;
+    text-align:center;
+    padding:20px;
+    background:var(--leaf);
+    color:#2E5A2A;
+    border-radius:14px;
+    font-weight:700;
+    margin-top:16px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:#EDE9F5;
+    padding:56px 0 24px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:40px;
+    margin-bottom:40px;
+  }
+  .footer-logo{
+    font-family:'Baloo 2',cursive;
+    font-size:1.5rem;
+    font-weight:800;
+    color:var(--sun);
+    margin-bottom:12px;
+  }
+  footer p, footer a{color:#C9C2DA; font-size:.95rem;}
+  footer h4{color:var(--white); margin-bottom:16px; font-size:1.05rem;}
+  footer li{margin-bottom:10px;}
+  footer a:hover{color:var(--sun);}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.15);
+    padding-top:20px;
+    text-align:center;
+    font-size:.85rem;
+    color:#948CAA;
+  }
+  .map-box{
+    border-radius:16px;
+    overflow:hidden;
+    border:3px solid rgba(255,255,255,.15);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-art{height:280px; order:-1;}
+    .hero h1{font-size:2.3rem;}
+    .vm-grid, .program-grid{grid-template-columns:1fr;}
+    .guru-grid{grid-template-columns:repeat(2,1fr);}
+    .form-wrap{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr; text-align:left;}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;
+      top:64px; left:0; right:0;
+      background:var(--white);
+      flex-direction:column;
+      padding:20px 24px;
+      gap:16px;
+      border-bottom:3px dashed var(--sun-deep);
+      transform:translateY(-150%);
+      transition:transform .25s;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .menu-btn{display:block;}
+    .nav-cta{display:none;}
+    section{padding:60px 0;}
+    .form-row{grid-template-columns:1fr;}
+    .guru-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="logo">🌈 TK Ceria<span class="dot">.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#beranda">Beranda</a>
+      <a href="#visi-misi">Visi &amp; Misi</a>
+      <a href="#program">Program</a>
+      <a href="#guru">Guru Kami</a>
+      <a href="#daftar">Pendaftaran</a>
+    </nav>
+    <a href="#daftar" class="nav-cta">Daftar Sekarang</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="beranda">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow">☀️ Tahun Ajaran Baru Telah Dibuka</span>
+      <h1 id="top">Belajar, <span>Bermain</span>, dan <span class="green">Tumbuh</span> <span class="blue">Bersama</span></h1>
+      <p class="lead">TK Ceria adalah rumah kedua bagi si kecil untuk mengenal dunia lewat cerita, warna, dan tawa — didampingi guru-guru yang hangat dan penuh kasih.</p>
+      <div class="hero-buttons">
+        <a href="#daftar" class="btn-primary">Daftarkan Anak Anda</a>
+        <a href="#program" class="btn-secondary">Lihat Program Belajar</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 500 420" width="100%" height="100%">
+        <!-- sun -->
+        <g class="sun-spin" transform="translate(400,70)">
+          <circle r="42" fill="var(--sun-deep)"/>
+          <g stroke="var(--sun-deep)" stroke-width="6" stroke-linecap="round">
+            <line x1="0" y1="-62" x2="0" y2="-74"/>
+            <line x1="0" y1="62" x2="0" y2="74"/>
+            <line x1="-62" y1="0" x2="-74" y2="0"/>
+            <line x1="62" y1="0" x2="74" y2="0"/>
+            <line x1="-44" y1="-44" x2="-52" y2="-52"/>
+            <line x1="44" y1="44" x2="52" y2="52"/>
+            <line x1="44" y1="-44" x2="52" y2="-52"/>
+            <line x1="-44" y1="44" x2="-52" y2="52"/>
+          </g>
+        </g>
+        <!-- rainbow -->
+        <g transform="translate(60,230)">
+          <path d="M0 90 A90 90 0 0 1 180 90" fill="none" stroke="var(--coral)" stroke-width="12"/>
+          <path d="M14 90 A76 76 0 0 1 166 90" fill="none" stroke="var(--sun-deep)" stroke-width="12"/>
+          <path d="M28 90 A62 62 0 0 1 152 90" fill="none" stroke="var(--leaf-deep)" stroke-width="12"/>
+          <path d="M42 90 A48 48 0 0 1 138 90" fill="none" stroke="var(--sky-deep)" stroke-width="12"/>
+        </g>
+        <!-- clouds -->
+        <g class="cloud" transform="translate(20,40)">
+          <ellipse cx="30" cy="25" rx="30" ry="18" fill="white"/>
+          <ellipse cx="55" cy="15" rx="24" ry="20" fill="white"/>
+          <ellipse cx="75" cy="28" rx="22" ry="15" fill="white"/>
+        </g>
+        <g class="cloud2" transform="translate(300,180)">
+          <ellipse cx="25" cy="20" rx="25" ry="15" fill="white" opacity="0.9"/>
+          <ellipse cx="48" cy="12" rx="20" ry="16" fill="white" opacity="0.9"/>
+        </g>
+        <g class="cloud3" transform="translate(180,10)">
+          <ellipse cx="20" cy="16" rx="20" ry="12" fill="white" opacity="0.85"/>
+          <ellipse cx="38" cy="10" rx="16" ry="13" fill="white" opacity="0.85"/>
+        </g>
+        <!-- ground / grass -->
+        <path d="M0 380 Q60 355 120 380 T240 380 T360 380 T500 380 V420 H0 Z" fill="var(--leaf)"/>
+        <!-- flowers -->
+        <g transform="translate(70,360)">
+          <circle cx="0" cy="-8" r="6" fill="var(--coral)"/>
+          <circle cx="8" cy="0" r="6" fill="var(--coral)"/>
+          <circle cx="-8" cy="0" r="6" fill="var(--coral)"/>
+          <circle cx="0" cy="8" r="6" fill="var(--coral)"/>
+          <circle cx="0" cy="0" r="5" fill="var(--sun-deep)"/>
+        </g>
+        <g transform="translate(430,368)">
+          <circle cx="0" cy="-7" r="5" fill="var(--sky-deep)"/>
+          <circle cx="7" cy="0" r="5" fill="var(--sky-deep)"/>
+          <circle cx="-7" cy="0" r="5" fill="var(--sky-deep)"/>
+          <circle cx="0" cy="7" r="5" fill="var(--sky-deep)"/>
+          <circle cx="0" cy="0" r="4" fill="var(--sun-deep)"/>
+        </g>
+        <!-- tree -->
+        <g transform="translate(230,270)">
+          <rect x="-8" y="40" width="16" height="60" rx="6" fill="var(--brown)"/>
+          <circle cx="0" cy="20" r="46" fill="var(--leaf-deep)"/>
+          <circle cx="-32" cy="40" r="30" fill="var(--leaf-deep)"/>
+          <circle cx="32" cy="40" r="30" fill="var(--leaf-deep)"/>
+        </g>
+        <!-- kids -->
+        <g class="kid-bounce" transform="translate(130,300)">
+          <circle cx="0" cy="0" r="16" fill="#FFD3B0"/>
+          <path d="M-16 0 A16 16 0 0 1 16 0 Z" fill="#5A3A2A"/>
+          <rect x="-14" y="14" width="28" height="34" rx="12" fill="var(--sky-deep)"/>
+          <circle cx="-6" cy="-2" r="2.2" fill="#4A4458"/>
+          <circle cx="6" cy="-2" r="2.2" fill="#4A4458"/>
+          <path d="M-6 6 Q0 10 6 6" stroke="#4A4458" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="kid-bounce" style="animation-delay:.6s" transform="translate(330,300)">
+          <circle cx="0" cy="0" r="16" fill="#F4C39A"/>
+          <path d="M-16 -2 A16 16 0 0 1 16 -2 Q16 -14 0 -16 Q-16 -14 -16 -2 Z" fill="#2A2A2A"/>
+          <rect x="-14" y="14" width="28" height="34" rx="12" fill="var(--coral)"/>
+          <circle cx="-6" cy="-1" r="2.2" fill="#4A4458"/>
+          <circle cx="6" cy="-1" r="2.2" fill="#4A4458"/>
+          <path d="M-6 7 Q0 11 6 7" stroke="#4A4458" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" style="position:relative; margin-top:-6px;">
+    <path d="M0,60 C240,120 480,0 720,40 C960,80 1200,20 1440,60 L1440,100 L0,100 Z" fill="#FFFBF2"/>
+  </svg>
+</section>
+
+<!-- ============ VISI MISI ============ -->
+<section class="visi-misi" id="visi-misi">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Mengenal Kami</span>
+      <h2>Visi &amp; Misi TK Ceria</h2>
+      <p>Fondasi nilai yang menjadi arah setiap langkah kecil di TK Ceria.</p>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card visi">
+        <div class="vm-icon">🌈</div>
+        <h3>Visi</h3>
+        <p>Menjadi taman kanak-kanak yang menumbuhkan anak-anak cerdas, ceria, mandiri, dan berakhlak mulia, yang siap melangkah dengan percaya diri ke jenjang pendidikan berikutnya.</p>
+      </div>
+      <div class="vm-card misi">
+        <div class="vm-icon">🌱</div>
+        <h3>Misi</h3>
+        <ol>
+          <li>Menghadirkan pembelajaran yang menyenangkan berbasis bermain sambil belajar.</li>
+          <li>Menumbuhkan karakter jujur, mandiri, dan peduli sejak usia dini.</li>
+          <li>Membangun kemitraan yang hangat antara guru dan orang tua.</li>
+          <li>Menyediakan lingkungan belajar yang aman, sehat, dan penuh kasih sayang.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAM ============ -->
+<section class="program" id="program">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Program Pembelajaran</span>
+      <h2>Kelompok Belajar</h2>
+      <p>Kurikulum disesuaikan dengan tahap perkembangan usia agar setiap anak berkembang optimal.</p>
+    </div>
+    <div class="program-grid">
+      <div class="program-card a">
+        <div class="program-top">
+          <span class="age">Usia 4–5 Tahun</span>
+          <h3>Kelompok A</h3>
+        </div>
+        <div class="program-body">
+          <ul>
+            <li>Mengenal huruf, angka, warna, dan bentuk dasar</li>
+            <li>Melatih motorik halus lewat menggambar &amp; meronce</li>
+            <li>Bernyanyi, bercerita, dan bermain peran</li>
+            <li>Membangun kebiasaan mandiri sehari-hari</li>
+          </ul>
+        </div>
+      </div>
+      <div class="program-card b">
+        <div class="program-top">
+          <span class="age">Usia 5–6 Tahun</span>
+          <h3>Kelompok B</h3>
+        </div>
+        <div class="program-body">
+          <ul>
+            <li>Persiapan calistung (membaca, menulis, berhitung)</li>
+            <li>Eksperimen sains sederhana &amp; proyek kreatif</li>
+            <li>Kerja sama tim lewat permainan kelompok</li>
+            <li>Kesiapan menuju Sekolah Dasar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GURU ============ -->
+<section class="guru" id="guru">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Tenaga Pendidik</span>
+      <h2>Guru &amp; Pendamping Kami</h2>
+      <p>Tim pengajar berpengalaman yang mencintai dunia anak-anak.</p>
+    </div>
+    <div class="guru-grid">
+      <div class="guru-card">
+        <div class="avatar" style="background:var(--sky);">
+          <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="20" r="12" fill="#FFD3B0"/><path d="M8 50 Q28 30 48 50 Z" fill="var(--sky-deep)"/></svg>
+        </div>
+        <h4>Ibu Sari Wulandari</h4>
+        <span class="guru-role">Kepala Sekolah</span>
+        <p>12 tahun pengalaman di pendidikan anak usia dini.</p>
+      </div>
+      <div class="guru-card">
+        <div class="avatar" style="background:var(--leaf);">
+          <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="20" r="12" fill="#F4C39A"/><path d="M8 50 Q28 30 48 50 Z" fill="var(--leaf-deep)"/></svg>
+        </div>
+        <h4>Ibu Dewi Anjani</h4>
+        <span class="guru-role">Guru Kelompok A</span>
+        <p>Ahli metode bermain sambil belajar untuk si kecil.</p>
+      </div>
+      <div class="guru-card">
+        <div class="avatar" style="background:var(--sun);">
+          <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="20" r="12" fill="#E8B98A"/><path d="M8 50 Q28 30 48 50 Z" fill="var(--sun-deep)"/></svg>
+        </div>
+        <h4>Bapak Andi Saputra</h4>
+        <span class="guru-role">Guru Kelompok B</span>
+        <p>Fokus pada kesiapan calistung &amp; motorik anak.</p>
+      </div>
+      <div class="guru-card">
+        <div class="avatar" style="background:var(--coral);">
+          <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="20" r="12" fill="#FFD3B0"/><path d="M8 50 Q28 30 48 50 Z" fill="var(--coral-deep)"/></svg>
+        </div>
+        <h4>Ibu Rina Kartika</h4>
+        <span class="guru-role">Pendamping &amp; UKS</span>
+        <p>Menjaga kesehatan dan keceriaan anak setiap hari.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULIR PENDAFTARAN ============ -->
+<section class="daftar" id="daftar">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Formulir Pendaftaran</span>
+      <h2>Daftarkan Si Kecil Sekarang</h2>
+      <p>Isi data di bawah ini, tim kami akan segera menghubungi Anda.</p>
+    </div>
+    <div class="form-wrap">
+      <div class="form-side">
+        <h3>Butuh Bantuan?</h3>
+        <p>Tim kami siap membantu proses pendaftaran putra-putri Anda dengan senang hati.</p>
+        <div class="info-item"><span class="ic">📞</span> <span>0858-2338-2500<br><small style="font-weight:500;opacity:.85;">WhatsApp / Telepon</small></span></div>
+        <div class="info-item"><span class="ic">📍</span> <span>Jl. Pendidikan Ceria No. 1, Makassar<br><small style="font-weight:500;opacity:.85;">*Sesuaikan dengan alamat sekolah Anda</small></span></div>
+        <div class="info-item"><span class="ic">🕐</span> <span>Senin–Jumat, 07.30–15.00 WITA</span></div>
+      </div>
+      <div class="form-main">
+        <form id="regForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="namaAnak">Nama Anak</label>
+              <input type="text" id="namaAnak" name="namaAnak" placeholder="Nama lengkap anak" required>
+            </div>
+            <div class="field">
+              <label for="tglLahir">Tanggal Lahir</label>
+              <input type="date" id="tglLahir" name="tglLahir" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="namaOrtu">Nama Orang Tua / Wali</label>
+              <input type="text" id="namaOrtu" name="namaOrtu" placeholder="Nama lengkap" required>
+            </div>
+            <div class="field">
+              <label for="kontak">Nomor Kontak (WA)</label>
+              <input type="tel" id="kontak" name="kontak" placeholder="08xx-xxxx-xxxx" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="kelompok">Pilih Kelompok</label>
+              <select id="kelompok" name="kelompok" required>
+                <option value="" disabled selected>Pilih kelompok</option>
+                <option value="A">Kelompok A (4–5 tahun)</option>
+                <option value="B">Kelompok B (5–6 tahun)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="alamat">Alamat Domisili</label>
+              <input type="text" id="alamat" name="alamat" placeholder="Alamat tempat tinggal" required>
+            </div>
+          </div>
+          <div class="field full" style="margin-bottom:8px;">
+            <label for="pesan">Catatan (opsional)</label>
+            <input type="text" id="pesan" name="pesan" placeholder="Ada hal yang ingin disampaikan?">
+          </div>
+          <button type="submit" class="submit-btn">Kirim Pendaftaran 🎈</button>
+          <p class="form-note">Dengan mengirim formulir ini, Anda akan dihubungi tim TK Ceria melalui WhatsApp.</p>
+          <div id="formSuccess">🎉 Terima kasih! Pendaftaran berhasil dikirim. Tim kami akan segera menghubungi Anda.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">🌈 TK Ceria</div>
+        <p>Belajar, bermain, dan tumbuh bersama — membentuk generasi ceria yang siap menghadapi dunia.</p>
+      </div>
+      <div>
+        <h4>Tautan</h4>
+        <ul>
+          <li><a href="#visi-misi">Visi &amp; Misi</a></li>
+          <li><a href="#program">Program Pembelajaran</a></li>
+          <li><a href="#guru">Guru &amp; Tenaga Pendidik</a></li>
+          <li><a href="#daftar">Formulir Pendaftaran</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>📞 0858-2338-2500</li>
+          <li>📍 Jl. Pendidikan Ceria No. 1, Makassar</li>
+          <li>✉️ info@tkceria.sch.id</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 TK Ceria. Dibuat dengan ❤️ untuk masa depan anak-anak Indonesia.</div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const form = document.getElementById('regForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    success.style.display = 'block';
+    form.reset();
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+
+</body>
+</html>
